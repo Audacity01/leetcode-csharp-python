@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <RootNamespace>LeetCode</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- The solutions live next to their Python twins under problems/; compile them all here. -->
+    <Compile Include="$(RepoRoot)problems/**/*.cs" Link="problems/%(RecursiveDir)%(Filename)%(Extension)" />
+    <!-- LeetCode predefines ListNode and TreeNode, so the solution files do not import them. -->
+    <Using Include="LeetCode.Common" />
+  </ItemGroup>
+
+</Project>

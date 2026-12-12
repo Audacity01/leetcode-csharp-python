@@ -1,0 +1,73 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "leetcode-csharp-python"
+version = "0.1.0"
+description = "LeetCode solutions in C# and Python, by topic, with tests and complexity notes"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Vaibhav Joshi" }]
+requires-python = ">=3.12"
+classifiers = [
+  "Programming Language :: Python :: 3 :: Only",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Programming Language :: Python :: 3.14",
+  "Typing :: Typed",
+]
+dependencies = []
+
+[project.optional-dependencies]
+# Exact pins so a new tool release cannot turn CI red on its own; Dependabot bumps them.
+dev = [
+  "mypy==2.4.1",
+  "pip-audit==2.10.1",
+  "pytest==9.2.0",
+  "pytest-cov==7.1.0",
+  "ruff==0.17.7",
+]
+
+[project.urls]
+Repository = "https://github.com/Audacity01/leetcode-csharp-python"
+
+[tool.hatch.build.targets.wheel]
+# Only the shared ListNode/TreeNode package is installable; solutions are loaded from problems/.
+packages = ["python/src/leetcode_common"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+src = ["python/src", "python/tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "B", "UP", "I", "N", "S", "C4", "SIM", "RUF"]
+ignore = [
+  "N802", # LeetCode's method names are camelCase (twoSum, maxProfit, ...)
+]
+
+[tool.ruff.lint.per-file-ignores]
+"python/tests/**" = ["S101"] # pytest uses plain assert
+
+[tool.ruff.lint.isort]
+known-first-party = ["leetcode_common", "problem_loader"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+# problems/**/solution.py are checked one by one by python/tools/typecheck.py (see its docstring).
+files = ["python/src", "python/tests", "python/tools"]
+
+[tool.pytest.ini_options]
+testpaths = ["python/tests"]
+pythonpath = ["python/tests"]
+addopts = ["--import-mode=importlib", "-ra", "--strict-markers", "--strict-config"]
+
+[tool.coverage.run]
+source = ["problems", "python/src"]
+branch = true
+
+[tool.coverage.report]
+show_missing = true
